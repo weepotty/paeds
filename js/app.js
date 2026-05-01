@@ -578,6 +578,22 @@ function calculateAndDisplayWETFLAG(weight, age, months) {
 // Page initialization
 document.addEventListener('DOMContentLoaded', () => {
 
+  // Disclaimer modal functionality
+  const disclaimerModal = document.getElementById('disclaimer-modal');
+  const disclaimerAccept = document.getElementById('disclaimer-accept');
+  
+  if (disclaimerModal && disclaimerAccept) {
+    // Check if user has already accepted (stored in sessionStorage)
+    if (sessionStorage.getItem('disclaimerAccepted') === 'true') {
+      disclaimerModal.classList.remove('is-active');
+    }
+    
+    disclaimerAccept.addEventListener('click', () => {
+      disclaimerModal.classList.remove('is-active');
+      sessionStorage.setItem('disclaimerAccepted', 'true');
+    });
+  }
+
   // Navbar burger functionality
   const $navbarBurgers = Array.prototype.slice.call(document.querySelectorAll('.navbar-burger'), 0);
 

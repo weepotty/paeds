@@ -114,9 +114,22 @@
       </div>
     </div>
 
-    <script language="Javascript">
-      alert ("Disclaimer: This drug calculator is provided in good faith. While its contents and calculations have been verified, the calculator is provided 'as-is' and without any support or warranty of any kind.")
-    </script>
+    <!-- Disclaimer Modal -->
+    <div class="modal is-active" id="disclaimer-modal">
+      <div class="modal-background"></div>
+      <div class="modal-card" style="margin: 20px auto; max-width: calc(100% - 40px);">
+        <header class="modal-card-head has-background-warning">
+          <p class="modal-card-title has-text-black">Please Read</p>
+        </header>
+        <section class="modal-card-body">
+          <p class="has-text-weight-semibold mb-3">Disclaimer:</p>
+          <p>This drug calculator is provided in good faith. While its contents and calculations have been verified, the calculator is provided 'as-is' and without any support or warranty of any kind.</p>
+        </section>
+        <footer class="modal-card-foot">
+          <button class="button is-primary" id="disclaimer-accept">I Understand</button>
+        </footer>
+      </div>
+    </div>
 
     <!-- tabs -->
     <div class="container">
