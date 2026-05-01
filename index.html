@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en" class="has-navbar-fixed-top">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <meta property="og:title" content="No Matter How Small" />
+    <meta property="og:description" content="Made for the paediatric anaesthetist - Precise drug dosing and easy access to local and national guidelines" />
+    <meta property="og:image" content="images/open-graph.jpg" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://paedsinduction.com" />
+
+    <link rel="stylesheet" href="css/mystyles.css" />
+
+    <title id="title">Cheatsheet - No Matter How Small</title>
+    <link rel="icon" type="image/x-icon" href="images/favicon.ico" />
+    <link
+      rel="stylesheet"
+      href="https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css"
+    />
+
+  </head>
+  <body>
+    <!-- Navigation Bar -->
+    <nav
+      class="navbar is-fixed-top"
+      role="navigation"
+      aria-label="main navigation"
+    >
+      <div class="navbar-brand">
+        <a class="navbar-item" href="/">
+          <img src="images/favicon.ico" height="112" />
+        </a>
+
+        <a
+          role="button"
+          class="button is-rounded navbar-burger has-background-warning"
+          data-target="navMenu"
+          aria-label="menu"
+          aria-expanded="false"
+        >
+          <span aria-hidden="true"></span>
+          <span aria-hidden="true"></span>
+          <span aria-hidden="true"></span>
+        </a>
+      </div>
+
+      <div id="navMenu" class="navbar-menu">
+        <div class="navbar-start">
+          <a class="navbar-item" href="/"> Cheatsheet </a>
+
+          <div class="navbar-item has-dropdown is-hoverable">
+            <a class="navbar-link" href="emergencies.html"> Guidelines</a>
+
+            <div class="navbar-dropdown">
+              <a class="navbar-item" href="emergencies.html"> Emergencies </a>
+              <a class="navbar-item" href="perioperative.html"> Perioperative </a>
+              <a class="navbar-item" href="pain.html"> Pain </a>
+            </div>
+          </div>
+
+          <div class="navbar-item has-dropdown is-hoverable">
+            <a class="navbar-link" href="starterpack.html">
+              RBHSC Induction Documents
+            </a>
+
+            <div class="navbar-dropdown">
+              <a class="navbar-item" href="starterpack.html">
+                For Trainees &#128274
+              </a>
+            </div>
+          </div>
+
+          <a class="navbar-item" href="formulae.html"> Formulae </a>
+        </div>
+
+        <div class="navbar-end">
+          <div class="navbar-item">
+            <div class="buttons">
+              <a href="contact.html" class="button is-primary" id="contact">
+                <strong>Contact</strong>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- End Nav Bar -->
+
+    <!-- title -->
+
+    <div class="is-hidden-desktop has-text-centered has-background-white px-1">
+      <h1 id="topBox" class="title is-size-4 pt-1 mb-0 has-text-link">
+        Cheatsheet
+      </h1>
+    </div>
+
+    <!-- which-child banner -->
+    <div
+      class="is-size-6 has-text-centered has-text-white has-background-grey-dark"
+      style="position: sticky; z-index: 1; top: 50px"
+      id="childBanner"
+    >
+      enter weight & age
+    </div>
+
+    <!-- jump-to -->
+    <div style="float: right; margin: 0 " class="is-hidden-tablet">
+      <div class="box is-dark has-text-justified" style="position: fixed; z-index:1">
+        <a href="#analgesia" class="" style="text-decoration: none;">&#128071;
+        <span class="is-size-7">to PCA</span> </a>
+      </div>
+    </div>
+
+    <script language="Javascript">
+      alert ("Disclaimer: This drug calculator is provided in good faith. While its contents and calculations have been verified, the calculator is provided 'as-is' and without any support or warranty of any kind.")
+    </script>
+
+    <!-- tabs -->
+    <div class="container">
+
+      <div class="tabs is-boxed my-0 mt-3" >
+        <ul>
+          <li class="is-active"><a href="/">Drugs</a></li>
+          <li><a href="airway.html" id="airwayFluidsTab">Airway + Fluids</a></li>
+          <li><a href="wetflag.html" id="wetflagTab">WETFLAG</a></li>
+        </ul>
+      </div>
+      <!--end tabs -->
+
+      <!-- start of main content -->
+      
+      <div class="notification is-primary">
+     
+        <div class="columns">
+          <div class="column">
+            <!-- column 1 -->
+
+            <!-- form to submit age and weight -->
+            <div class="box" id="childInput">
+              <form id="childForm">
+                <table class="table has-text-centered is-fullwidth">
+                  
+                  <!-- age input -->
+                  <tr>
+                    <td class="is-vcentered has-text-right">Age</td>
+                    <td class="px-0">
+                      <input
+                        id="knownAge"
+                        name="age"
+                        class="input is-success"
+                        required
+                        type="number"
+                        min="0"
+                        max="16"
+                      />
+                    </td>
+                    <td class="is-vcentered pl-1 has-text-left">years</td>
+                    <td class="is-vcentered px-0">
+                      <input
+                        id="months"
+                        name="months"
+                        class="input is-success"
+                        type="number"
+                        min="0"
+                        max="11"
+                      />
+                    </td>
+                    <td class="is-vcentered pl-1 has-text-left">months</td>
+                  </tr>
+                  <!-- weight input -->
+                  <tr>
+                    <td class="is-vcentered has-text-right">Weight</td>
+                    <td class="px-0">
+                      <input
+                        id="knownWeight"
+                        name="weight"
+                        class="input is-success"
+                        type="number"
+                        required
+                        min="0"
+                        max="100"
+                        step="0.1"
+                        value=""
+                      />
+                    </td>
+                    <td class="is-vcentered pl-1 has-text-left">kg</td> 
+                    <td class=" px-0 is-vcentered"><label for="estimate"> estimate weight</label></td>
+                    <td class="is-vcentered has-text-left pl-1"><input type="checkbox" id="estimate"></td>
+                  </tr>
+                </table>
+                
+                <div class="has-text-right">
+                  <button class="button is-primary" id="submit" type="submit">
+                    Submit
+                  </button>
+                </div>
+              </form>
+            </div>
+
+            <!-- currentpatient -->
+            <div class="box has-text-dark is-size-7 is-hidden" id="currentPatient">
+              <div class="column">
+                <p class="has-text-weight-bold is-size-6">Current patient</p>
+                <p>
+                  weight:<span class="has-text-danger has-text-weight-bold" id="currentWeight"></span> kg
+                </p>
+                <p>
+                  age:
+                  <span class="has-text-danger has-text-weight-bold" id="currentAge"></span> years 
+                  <span class="has-text-danger has-text-weight-bold" id="currentMonths"></span>
+                </p>
+              </div>
+              <div class="column pt-0">
+                <div>
+                  <button id="newPatient" class="button is-primary is-small">
+                    new patient
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="block">
+              <button id="newPatientPhone" class="button is-white is-hidden">
+                New patient
+              </button>
+            </div>
+
+            <div class="box has-text-danger is-hidden" id="warningAge">
+              WARNING: for neonates please seek advice as some drugs may not be suitable and paracetamol dosing is complex.
+            </div>
+
+            <div class="box has-text-danger is-hidden" id="warningWeight">
+              WARNING:
+              the weight entered is greater than 50% above/below estimated weight according to child's age. please check that this is correct.
+              <a href='https://www.sapg.scot/media/2918/ukmiqa-drug-dosing-in-childhood-obesity-1.pdf'> see drug dosing for obese/malnourished.</a>
+            </div>
+
+            <div class="box has-text-black">
+              Please see <a href="formulae.html">this page</a> for details of the dosages and calculations used here.
+            </div>
+
+            <!-- premeds -->
+            <div class="box has-text-right">
+              <table class="table has-text-left mb-0 pb-0">
+                <tr>
+                  <th>Premed</th>
+                  <th>Amount</th> 
+                </tr>
+                <tbody id="premedsTable">
+                </tbody>
+              </table>
+              <div class="is-size-7">* 2mcg/kg, can be up to 4mcg/kg (max 200mcg)</div>
+              <button class="button is-primary dex-button is-small is-light">
+                🔎 Guidelines Quick Glance
+              </button>
+              <div class="modal" id="dex-modal">
+                <div class="modal-background"></div>
+                <div class="modal-content">
+                  <embed
+                    src="images/premed-dex-quick.jpg"
+                    frameborder="0"
+                    width="100%"
+                    height="850px"
+                  />
+                </div>
+                <button
+                  class="modal-close is-large dex-button"
+                  aria-label="close"
+                ></button>
+              </div>
+            </div>
+
+            <!-- emergency drugs -->
+            <div class="box">
+              <table class="table is-fullwidth has-text-left">
+                <tr>
+                  <th>Drug</th>
+                  <th>Amount</th>
+                  <th>Volume (mls)</th>
+                </tr>
+                <tbody id="emergencyDrugsTable">
+                </tbody>
+              </table>
+            </div>
+
+            <!-- induction drugs-->
+            <div class="box">
+              <table class="table is-fullwidth has-text-left">
+                <tr>
+                  <th>Drug</th>
+                  <th>Amount</th>
+                  <th>Volume (mls)</th>
+                </tr>
+                <tbody id="inductionDrugsTable">
+                </tbody>
+              </table>
+            </div>
+
+            <!-- antibiotics -->
+            <div class="box">
+              <table class="table has-text-left">
+                <tr>
+                  <th>Drug</th>
+                  <th></th>
+                  <th></th>
+                  <th>Amount</th>
+                </tr>
+                <tbody id="antibioticsTable">
+                </tbody>
+              </table>
+            </div>
+
+            <!-- antiemetics -->
+            <div class="box">
+              <table class="table is-fullwidth has-text-left">
+                <tr>
+                  <th>Drug</th>
+                  <th>Amount</th>
+                  <th>Volume (mls)</th>
+                </tr>
+                <tbody id="antiemeticsTable">
+                </tbody>
+              </table>
+            </div>
+
+            <!-- analgesia -->
+            <div class="box" id="analgesia">
+              <table  class="table is-fullwidth is-size-6  has-text-left">
+                <tr>
+                  <th>Drug</th>
+                  <th>Amt</th>
+                  <th>Vol (mls)</th>
+                  <th>Freq</th>
+                </tr>
+                <tbody id="painkillersTable">
+                </tbody>
+              </table>
+            </div>
+
+            <!-- PCA instructions -->
+            <div class="box">
+              <p id="analgesia-instructions" class="has-text-dark has-text-weight-bold">enter weight to get NCA/PCA morphine protocol</p>
+              <figure class="image is-5by3 is-hidden" id="over50">
+                <embed class="has-ratio" src="pdfs/morphine-over50.pdf" frameborder="0" allowfullscreen>
+              </figure>
+
+              <figure class="image is-3by2 is-hidden" id="under50">
+                <embed class="has-ratio" src="pdfs/morphine-under50.pdf" frameborder="0" allowfullscreen>
+              </figure>
+            </div>
+
+          </div>
+          <!-- start of pictures -->
+
+          <div class="column">
+            <!-- column 2 -->
+
+            <!-- epidural instructions -->
+            <div class="box">
+              epidural prescription - under construction. see <a href="pdfs/epidural.pdf">guideline</a>
+            </div>
+
+            <div class="box">
+              <img src="images/paracetamol-iv.jpg">
+              <img src="images/paracetamol-oral.png">
+              <img src="images/paracetamol-sticker.png">
+            </div>
+
+          </div>
+
+        </div>
+
+        <div class="has-text-right block"><button class="button"><a href="#topBox" style="text-decoration:none">&#9757; Back to top </a></button></div>
+
+        <div class="box has-text-centered is-size-7">copyright 2022 &copy; Shona Chan <span class="is-size-5">👩🏻‍⚕️</span> last updated Feb '24</div>
+
+      </div>
+
+      <!-- end of main content -->
+    </div>
+
+    <script src="js/app.js"></script>
+
+  </body>
+</html>

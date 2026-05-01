@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en" class="has-navbar-fixed-top">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <meta property="og:title" content="No Matter How Small" />
+    <meta property="og:description" content="Made for the paediatric anaesthetist - Precise drug dosing and easy access to local and national guidelines" />
+    <meta property="og:image" content="images/open-graph.jpg" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://paedsinduction.com" />
+
+    <link rel="stylesheet" href="css/mystyles.css" />
+
+    <title id="title">Airway + Fluids - No Matter How Small</title>
+    <link rel="icon" type="image/x-icon" href="images/favicon.ico" />
+    <link
+      rel="stylesheet"
+      href="https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css"
+    />
+
+  </head>
+  <body>
+    <!-- Navigation Bar -->
+    <nav
+      class="navbar is-fixed-top"
+      role="navigation"
+      aria-label="main navigation"
+    >
+      <div class="navbar-brand">
+        <a class="navbar-item" href="/">
+          <img src="images/favicon.ico" height="112" />
+        </a>
+
+        <a
+          role="button"
+          class="button is-rounded navbar-burger has-background-warning"
+          data-target="navMenu"
+          aria-label="menu"
+          aria-expanded="false"
+        >
+          <span aria-hidden="true"></span>
+          <span aria-hidden="true"></span>
+          <span aria-hidden="true"></span>
+        </a>
+      </div>
+
+      <div id="navMenu" class="navbar-menu">
+        <div class="navbar-start">
+          <a class="navbar-item" href="/"> Cheatsheet </a>
+
+          <div class="navbar-item has-dropdown is-hoverable">
+            <a class="navbar-link" href="emergencies.html"> Guidelines</a>
+
+            <div class="navbar-dropdown">
+              <a class="navbar-item" href="emergencies.html"> Emergencies </a>
+              <a class="navbar-item" href="perioperative.html"> Perioperative </a>
+              <a class="navbar-item" href="pain.html"> Pain </a>
+            </div>
+          </div>
+
+          <div class="navbar-item has-dropdown is-hoverable">
+            <a class="navbar-link" href="starterpack.html">
+              RBHSC Induction Documents
+            </a>
+
+            <div class="navbar-dropdown">
+              <a class="navbar-item" href="starterpack.html">
+                For Trainees &#128274
+              </a>
+            </div>
+          </div>
+
+          <a class="navbar-item" href="formulae.html"> Formulae </a>
+        </div>
+
+        <div class="navbar-end">
+          <div class="navbar-item">
+            <div class="buttons">
+              <a href="contact.html" class="button is-primary" id="contact">
+                <strong>Contact</strong>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- End Nav Bar -->
+
+    <!-- title -->
+
+    <div class="is-hidden-desktop has-text-centered has-background-white px-1">
+      <h1 id="topBox" class="title is-size-4 pt-1 mb-0 has-text-link">
+        Cheatsheet
+      </h1>
+    </div>
+
+    <!-- which-child banner -->
+    <div
+      class="is-size-6 has-text-centered has-text-white has-background-grey-dark"
+      style="position: sticky; z-index: 1; top: 50px"
+      id="childBanner"
+    >
+      enter weight & age
+    </div>
+
+    <div class="container mt-5">
+
+      <div class="tabs is-boxed my-0">
+        <ul>
+          <li><a href="/">Drugs</a></li>
+          <li class="is-active"><a href="airway.html" id="airwayFluidsTab">Airway + Fluids</a></li>
+          <li><a href="wetflag.html" id="wetflagTab">WETFLAG</a></li>
+        </ul>
+      </div>
+
+      <!-- start of main content -->
+
+      <div class="notification is-primary">
+      
+        <div class="columns">
+          <div class="column">
+
+            <!-- column 1 -->
+            
+            <div class="box has-text-dark is-size-7 is-hidden" id="currentPatient">
+              <div class="column">
+                <p class="has-text-weight-bold is-size-6">Current patient</p>
+                <p>
+                  weight:<span class="has-text-danger has-text-weight-bold" id="currentWeight"></span> kg
+                </p>
+                <p>
+                  age:
+                  <span class="has-text-danger has-text-weight-bold" id="currentAge"></span> years 
+                  <span class="has-text-danger has-text-weight-bold" id="currentMonths"></span>
+                </p>
+              </div>
+            </div>
+            
+            <div class="box">
+              <table class="table is-fullwidth has-text-left">
+                <tr>
+                   <th></th>
+                   <th>Value</th>
+                   <th>Units</th>
+                </tr>
+                <tbody id="airwayDevicesTable">
+                </tbody>
+              </table>
+            </div>
+
+            <div class="box">
+              <table class="table is-fullwidth has-text-left">
+                <tr>
+                   <th></th>
+                   <th>Value</th>
+                   <th>Units</th>
+                </tr>
+                <tbody id="observationsTable">
+                </tbody>
+              </table>
+            </div>
+
+          </div>
+          <div class="column">
+            <!-- column 2 -->
+            <div class="box">
+              <table class="table is-fullwidth has-text-left">
+                <tr>
+                  <th></th>
+                  <th>Rate</th>
+                  <th></th>
+                </tr>
+                <tr>
+                  <td>Maintenance fluids</td>
+                  <td id="maintenanceFluid">-</td>
+                  <td>ml/h</td>
+                </tr>
+                <tr>
+                  <td>2/3 Maintenance rate</td>
+                  <td id="twoThirds">-</td>
+                  <td>ml/h</td>
+                </tr>
+              </table>
+            </div>
+
+            <div class="box">
+              from APLS
+              <figure>
+                <img src="images/observations.jpg">
+              </figure>
+            </div>
+
+            <div class="box">
+              <figure class="image is-4by3">
+                <embed class="has-ratio" src="pdfs/fluids.pdf" frameborder="0" allowfullscreen>
+              </figure>
+            </div>
+            
+            <div class="box">
+              <figure class="image is-2by3">
+                <embed class="has-ratio" src="pdfs/potassium.pdf" frameborder="0" allowfullscreen>
+              </figure>
+            </div>
+            
+          </div>
+        </div>
+
+        <div class="has-text-right block"><button class="button"><a href="#topBox" style="text-decoration:none">&#9757; Back to top </a></button></div>
+
+        <div class="box has-text-centered is-size-7">copyright 2022 &copy; Shona Chan <span class="is-size-5">👩🏻‍⚕️</span> last updated Feb '24</div>
+
+      </div>
+
+    </div>
+
+    <!-- end of main content -->
+
+    <script src="js/app.js"></script>
+
+  </body>
+</html>
