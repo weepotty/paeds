@@ -734,7 +734,7 @@ document.addEventListener('DOMContentLoaded', () => {
       calculateAndDisplayAirway(patientData.weight, patientData.age, patientData.months);
     } else if (currentPath.includes('wetflag')) {
       calculateAndDisplayWETFLAG(patientData.weight, patientData.age, patientData.months);
-    } else if (currentPath === '/' || currentPath.includes('index')) {
+    } else if (currentPath.endsWith('/') || currentPath.includes('index')) {
       calculateAndDisplay(patientData.weight, patientData.age, patientData.months);
     } else {
       // For other pages (guidelines, etc.), just update the banner
